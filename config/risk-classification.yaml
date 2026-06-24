@@ -1,0 +1,56 @@
+# Risk classification for enterprise commerce operations.
+# Reference: .cursor/skills/enterprise-commerce-ops/SKILL.md
+
+version: "1.0"
+
+levels:
+  low:
+    description: Read-only or reversible actions with minimal blast radius.
+    autonomous_action_permitted: true
+    approval_required: false
+    examples:
+      - read_only_lookups
+      - faq_and_support_drafts
+      - order_tracking
+      - return_policy_checks
+      - shipment_delay_summaries
+      - site_health_summaries
+      - draft_content_proposals
+
+  medium:
+    description: Controlled actions with documented rollback; policy must permit autonomous execution.
+    autonomous_action_permitted: true
+    approval_required: false
+    rollback_required: true
+    examples:
+      - return_initiation
+      - low_value_refund_recommendation
+      - draft_to_review_content_changes
+      - suggested_promotions_for_review
+      - low_impact_notification_sending
+      - servicenow_incident_task_creation_with_routing
+      - limited_operational_retries_for_failed_syncs
+      - controlled_retry_of_integrations
+      - controlled_restart_of_approved_stateless_components
+
+  high:
+    description: Financial, security, legal, or customer-wide impact; human approval mandatory.
+    autonomous_action_permitted: false
+    approval_required: true
+    examples:
+      - payment_capture_refund_reversal_or_void
+      - customer_identity_changes
+      - order_cancellation_after_fulfillment
+      - bulk_product_content_or_price_changes
+      - production_configuration_updates
+      - checkout_tax_fraud_legal_seo_critical_or_consent_flow_changes
+      - regulated_or_sensitive_data_actions
+      - actions_affecting_many_customers_or_large_monetary_value
+      - refund_above_threshold
+
+thresholds:
+  refund_autonomous_max_usd: 25.00
+  discount_autonomous_max_usd: 15.00
+  bulk_update_max_records: 10
+  max_auto_heal_attempts_per_incident: 3
+  payment_autonomous_max_usd: 0.00

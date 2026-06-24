@@ -1,0 +1,32 @@
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+credentials.json
+secrets/
+
+# Logs and raw telemetry (may contain PII/secrets)
+logs/
+*.log
+raw-telemetry/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*.swo
+
+# Dependencies (if added in Phase 2)
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/

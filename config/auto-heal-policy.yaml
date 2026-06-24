@@ -1,0 +1,71 @@
+# Auto-healing policy — pre-approved scenarios only.
+# Each scenario MUST map to a runbook in runbooks/ with rollback steps.
+
+version: "1.0"
+
+global:
+  enabled: true
+  max_attempts_per_incident: 3
+  circuit_breaker_threshold: 3
+  post_action_verification_required: true
+  rollback_required: true
+  timeout_seconds: 300
+
+approved_scenarios:
+  - id: webhook-retry-within-policy
+    runbook: runbooks/webhook-retry-within-policy.md
+    risk_level: medium
+    environments: [production, staging]
+    max_attempts: 3
+    idempotency_required: true
+    rollback_available: true
+    description: Retry failed webhook delivery within retry policy with idempotency protection.
+
+  - id: cache-refresh-safe-layer
+    runbook: runbooks/cache-refresh-safe-layer.md
+    risk_level: low
+    environments: [production, staging]
+    max_attempts: 2
+    idempotency_required: false
+    rollback_available: true
+    description: Non-destructive refresh of approved cache layer with post-check.
+
+  - id: stateless-service-restart
+    runbook: runbooks/stateless-service-restart.md
+    risk_level: medium
+    environments: [staging]
+    max_attempts: 2
+    idempotency_required: false
+    rollback_available: true
+    description: Restart approved stateless component with health re-validation.
+
+  - id: shopora-docker-restart
+    runbook: runbooks/shopora-docker-restart.md
+    risk_level: medium
+    environments: [development, staging]
+    max_attempts: 2
+    idempotency_required: false
+    rollback_available: true
+    description: Restart Shopora backend or frontend containers after repeated health probe failures. Never auto-restart shopora-db.
+
+blocked_scenarios:
+  - unknown_root_cause
+  - security_incident
+  - suspected_compromise
+  - database_schema_change
+  - iam_or_sso_change
+  - payment_rule_change
+  - checkout_flow_change
+  - pricing_change
+  - tax_rule_change
+  - fraud_control_change
+  - bulk_content_edit
+  - no_rollback_path
+  - unclear_blast_radius
+
+verification:
+  required_signals:
+    - health_check_pass
+    - error_rate_normalized
+    - dependency_health_ok
+  escalation_on_verification_failure: true

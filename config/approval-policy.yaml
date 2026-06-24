@@ -1,0 +1,39 @@
+# Human approval requirements — always escalate when matched.
+
+version: "1.0"
+
+always_require_approval:
+  - payments_above_threshold
+  - refunds_above_threshold
+  - discounts_above_threshold
+  - bulk_actions_above_record_limit
+  - identity_address_or_account_recovery_changes
+  - legal_page_or_consent_flow_changes
+  - checkout_tax_fraud_security_compliance_changes
+  - low_confidence_or_conflicting_data
+  - fraud_indicators_account_mismatch_unusual_transaction_patterns
+  - actions_outside_business_hours_when_policy_requires_review
+
+thresholds:
+  payment_autonomous_max_usd: 0.00      # no autonomous payment mutations
+  refund_autonomous_max_usd: 25.00
+  discount_autonomous_max_usd: 15.00
+  bulk_action_max_records: 10
+  reship_autonomous_max_order_value_usd: 0.00  # always require approval
+
+approver_groups:
+  payments: "#payments-ops"
+  refunds: "#payments-ops"
+  discounts: "#commerce-leads"
+  identity: "#identity-security"
+  legal_compliance: "#legal-compliance"
+  production_config: "#platform-oncall"
+  bulk_content: "#content-ops"
+  high_value_shipping: "#logistics-ops"
+
+decision_outcomes:
+  - executed          # low/medium risk, policy permits, tool succeeded
+  - drafted           # content or message prepared for review
+  - recommended       # action proposed, not executed
+  - escalated         # routed to human team or approval workflow
+  - blocked           # policy or safety rule prevented action

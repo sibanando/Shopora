@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Sign in — Shopora.com</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="stylesheet" href="/src/auth.css" />
+  </head>
+  <body class="auth-page">
+    <div class="auth-card">
+      <a href="/" class="brand">
+        <span class="brand-mark">S</span>
+        <span class="brand-name">Shopora<span class="brand-tld">.com</span></span>
+      </a>
+      <h1>Welcome back</h1>
+      <p class="auth-sub">Sign in to checkout and track your orders</p>
+      <form id="login-form">
+        <label>Email<input type="email" name="email" required placeholder="customer@shopora.com" /></label>
+        <label>Password<input type="password" name="password" required placeholder="••••••••" /></label>
+        <p class="form-error hidden" id="form-error"></p>
+        <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+      </form>
+      <p class="auth-footer">No account? <a href="/register.html">Create one</a></p>
+      <p class="demo-creds">Ayush Nayak: customer@shopora.com / admin123</p>
+    </div>
+    <script type="module" src="/src/login.js"></script>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+# Cloud provider adapters — cloud-agnostic capability mapping.
+# Enable only the provider matching CLOUD_PROVIDER in .env.
+# Runbooks and policy reference generic capabilities, not vendor APIs.
+
+version: "1.0"
+
+active_provider: "${CLOUD_PROVIDER}" # aws | azure | gcp | other
+
+generic_capabilities:
+  cloud_observability:
+    description: Metrics, logs, and alarms from any provider or unified observability platform
+  cloud_messaging:
+    description: Queue depth, DLQ depth, and message age
+  cloud_compute:
+    description: Serverless or function invocation health
+  cloud_orchestration:
+    description: Container/service replica health
+  cloud_cache:
+    description: Managed cache layer metrics
+
+providers:
+  aws:
+    enabled: false
+    adapters:
+      cloud_observability: cloudwatch
+      cloud_messaging: sqs
+      cloud_compute: lambda
+      cloud_orchestration: ecs
+      cloud_cache: elasticache
+    env_vars:
+      - AWS_REGION
+      - AWS_PROFILE
+      - AWS_ACCOUNT_ID
+
+  azure:
+    enabled: false
+    adapters:
+      cloud_observability: azure_monitor
+      cloud_messaging: service_bus
+      cloud_compute: azure_functions
+      cloud_orchestration: container_apps
+      cloud_cache: azure_cache_for_redis
+    env_vars:
+      - AZURE_SUBSCRIPTION_ID
+      - AZURE_TENANT_ID
+      - AZURE_CLIENT_ID
+
+  gcp:
+    enabled: false
+    adapters:
+      cloud_observability: cloud_monitoring
+      cloud_messaging: pubsub
+      cloud_compute: cloud_functions
+      cloud_orchestration: cloud_run
+      cloud_cache: memorystore
+    env_vars:
+      - GCP_PROJECT_ID
+      - GCP_REGION
+
+  other:
+    enabled: false
+    description: Custom or multi-cloud setup via unified observability (Datadog, New Relic, Grafana Cloud, etc.)
+    adapters:
+      cloud_observability: observability_api
+    env_vars:
+      - OBSERVABILITY_API_URL
+      - OBSERVABILITY_API_KEY
+
+unified_observability:
+  description: Optional provider-neutral layer when CLOUD_PROVIDER=other or for cross-cloud signals
+  supported_tools:
+    - datadog
+    - new_relic
+    - grafana_cloud
+    - prometheus_remote_write

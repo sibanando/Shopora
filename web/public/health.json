@@ -1,0 +1,11 @@
+{
+  "status": "ok",
+  "service": "shopora-storefront",
+  "version": "0.1.0",
+  "checks": {
+    "storefront": "healthy",
+    "checkout": "simulated",
+    "api": "healthy"
+  },
+  "timestamp": ""
+}

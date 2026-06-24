@@ -1,0 +1,37 @@
+# Site and content change safety checklist.
+# Workflow: draft -> validate -> review -> approve -> deploy
+
+version: "1.0"
+
+workflow:
+  - draft
+  - validate
+  - review
+  - approve
+  - deploy
+
+never_direct_publish_to_production_when_affecting:
+  - checkout_flow
+  - legal_pages_or_consent
+  - pricing_display
+  - seo_critical_pages
+  - robots_or_sitemaps
+  - customer_trust_signals
+
+pre_deploy_validation:
+  - broken_links_check
+  - misleading_claims_check
+  - missing_assets_check
+  - invalid_structured_data_check
+  - policy_and_legal_conflict_check
+
+incident_on_content_failure:
+  create_servicenow_record: true
+  required_fields:
+    - severity
+    - impact
+    - urgency
+    - timeline
+    - affected_urls
+    - evidence_references
+    - recommended_remediation

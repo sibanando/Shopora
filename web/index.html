@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Shopora — groceries & essentials delivered fast. Inspired by quick-commerce UX, unique Shopora design."
+    />
+    <title>Shopora — Groceries & Essentials, Delivered Fast</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Top delivery bar -->
+      <div class="top-bar">
+        <div class="container top-bar-inner">
+          <button class="location-btn" type="button" id="location-btn" aria-label="Change delivery location">
+            <span class="loc-icon" aria-hidden="true">📍</span>
+            <span class="loc-text">
+              <span class="loc-label">Delivery in <strong id="delivery-mins">11</strong> minutes</span>
+              <span class="loc-address" id="delivery-address">Home — Koramangala, Bengaluru</span>
+            </span>
+            <span class="loc-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="top-bar-actions">
+            <button class="icon-btn" type="button" id="account-btn" aria-label="Account">👤</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky header -->
+      <header class="header">
+        <div class="container header-inner">
+          <a href="/" class="logo" aria-label="Shopora home">
+            <span class="logo-mark">S</span>
+            <span class="logo-text">shopora</span>
+          </a>
+
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder='Search "milk", "chips", "banana"...'
+              autocomplete="off"
+            />
+            <button type="button" class="search-clear hidden" id="search-clear" aria-label="Clear search">✕</button>
+          </div>
+
+          <button class="cart-pill" type="button" id="cart-open-btn" aria-label="Open cart">
+            <span class="cart-pill-icon">🛒</span>
+            <span class="cart-pill-label">Cart</span>
+            <span class="cart-pill-count" id="cart-count">0</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="main">
+        <!-- Promo carousel -->
+        <section class="container promo-section" aria-label="Offers">
+          <div class="promo-track" id="promo-track"></div>
+          <div class="promo-dots" id="promo-dots"></div>
+        </section>
+
+        <!-- Category grid -->
+        <section class="container categories-section" aria-label="Shop by category">
+          <div class="section-title-row">
+            <h2>Shop by category</h2>
+            <span class="live-badge" id="store-status">Store online</span>
+          </div>
+          <div class="category-grid" id="category-grid"></div>
+        </section>
+
+        <!-- Filter chips -->
+        <section class="container chips-section">
+          <div class="chip-row" id="filter-chips"></div>
+        </section>
+
+        <!-- Deal strip -->
+        <section class="container deal-strip" id="deal-strip"></section>
+
+        <!-- Products -->
+        <section class="container products-section" id="products">
+          <div class="section-title-row">
+            <h2 id="products-heading">Popular near you</h2>
+            <span class="product-count" id="product-count"></span>
+          </div>
+          <div class="product-grid" id="product-grid"></div>
+          <p class="empty-state hidden" id="empty-state">No products match your search. Try another keyword.</p>
+        </section>
+
+        <!-- Feature strip (trust signals) -->
+        <section class="container features-strip">
+          <div class="feature-card">
+            <span>⚡</span>
+            <div>
+              <strong>Express delivery</strong>
+              <p>Under 15 minutes in select areas</p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <span>🏷️</span>
+            <div>
+              <strong>Best prices</strong>
+              <p>Daily deals on 30,000+ items</p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <span>🌿</span>
+            <div>
+              <strong>Fresh guarantee</strong>
+              <p>Fruits, dairy & bakery quality checked</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Ops panel (Shopora unique) -->
+        <section class="container ops-panel" id="ops">
+          <div class="ops-panel-head">
+            <h2>Platform health</h2>
+            <span class="ops-sub">Monitored by enterprise commerce ops agent</span>
+          </div>
+          <div class="ops-grid">
+            <div class="ops-card">
+              <span class="ops-label">Storefront API</span>
+              <span class="ops-value" id="health-api">—</span>
+            </div>
+            <div class="ops-card">
+              <span class="ops-label">Checkout</span>
+              <span class="ops-value ok">Simulated OK</span>
+            </div>
+            <div class="ops-card">
+              <span class="ops-label">Last checked</span>
+              <span class="ops-value" id="health-time">—</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer-grid">
+          <div class="footer-brand">
+            <span class="logo-mark sm">S</span>
+            <strong>Shopora</strong>
+            <p>Groceries & essentials delivered fast · shopora.com</p>
+          </div>
+          <div>
+            <h4>Categories</h4>
+            <ul class="footer-links" id="footer-categories"></ul>
+          </div>
+          <div>
+            <h4>Company</h4>
+            <ul class="footer-links">
+              <li><a href="#ops">Ops dashboard</a></li>
+              <li><a href="#products">Browse all</a></li>
+              <li><a href="#">Careers</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Get the app</h4>
+            <div class="app-badges">
+              <span class="app-badge">App Store</span>
+              <span class="app-badge">Google Play</span>
+            </div>
+          </div>
+        </div>
+        <div class="container footer-bottom">
+          <p>© Shopora.com · Quick-commerce grocery delivery platform</p>
+        </div>
+      </footer>
+
+      <!-- Mobile floating cart -->
+      <button class="mobile-cart-bar hidden" type="button" id="mobile-cart-bar">
+        <span><strong id="mobile-cart-items">0</strong> items</span>
+        <span>View cart · ₹<strong id="mobile-cart-total">0</strong></span>
+      </button>
+    </div>
+
+    <!-- Cart drawer -->
+    <div class="drawer-overlay hidden" id="cart-overlay"></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart">
+      <div class="drawer-head">
+        <h2>My Cart</h2>
+        <button type="button" class="icon-btn" id="cart-close-btn" aria-label="Close cart">✕</button>
+      </div>
+      <div class="drawer-delivery">
+        <span>⚡ Delivery in <strong id="drawer-delivery-mins">11</strong> min</span>
+        <span id="drawer-address">Koramangala, Bengaluru</span>
+      </div>
+      <div class="drawer-body" id="cart-items"></div>
+      <div class="drawer-empty hidden" id="cart-empty">
+        <p>Your cart is empty</p>
+        <button type="button" class="btn btn-primary" id="cart-shop-btn">Start shopping</button>
+      </div>
+      <div class="drawer-bill" id="cart-bill">
+        <div class="bill-row"><span>Items total</span><span id="bill-items">₹0</span></div>
+        <div class="bill-row"><span>Delivery fee</span><span id="bill-delivery">₹25</span></div>
+        <div class="bill-row discount"><span>Shopora pass savings</span><span id="bill-discount">−₹0</span></div>
+        <div class="bill-row total"><span>To pay</span><span id="bill-total">₹0</span></div>
+        <button type="button" class="btn btn-checkout" id="checkout-btn">Proceed to checkout</button>
+        <p class="bill-note">Secure checkout · shopora.com</p>
+      </div>
+    </aside>
+
+    <!-- Location modal -->
+    <div class="modal-overlay hidden" id="location-overlay"></div>
+    <div class="modal hidden" id="location-modal" role="dialog" aria-labelledby="location-modal-title">
+      <h3 id="location-modal-title">Choose delivery location</h3>
+      <ul class="location-list" id="location-list"></ul>
+      <button type="button" class="btn btn-secondary full" id="location-close">Cancel</button>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast hidden" id="toast" role="status"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

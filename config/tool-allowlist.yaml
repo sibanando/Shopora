@@ -1,0 +1,89 @@
+# Approved tools, environments, and operational limits.
+# Only tools listed here may be invoked autonomously.
+
+version: "1.0"
+
+environments:
+  production:
+    autonomous_write_permitted: false
+    read_only_permitted: true
+  staging:
+    autonomous_write_permitted: true
+    read_only_permitted: true
+  development:
+    autonomous_write_permitted: true
+    read_only_permitted: true
+
+approved_tools:
+  read_only:
+    - name: shopify_admin_api
+      scopes: [read_orders, read_products, read_inventory, read_webhooks]
+      environments: [production, staging, development]
+    - name: cloud_observability
+      scopes: [read_metrics, read_logs, read_alarms]
+      environments: [production, staging, development]
+      provider_config: config/cloud-providers.yaml
+    - name: cloud_messaging
+      scopes: [read_queue_attributes, read_queue_depth]
+      environments: [production, staging, development]
+      provider_config: config/cloud-providers.yaml
+    - name: cloud_orchestration
+      scopes: [read_service_health]
+      environments: [production, staging, development]
+      provider_config: config/cloud-providers.yaml
+    - name: servicenow_api
+      scopes: [create_incident, update_incident, create_task, add_work_note]
+      environments: [production, staging, development]
+      boundaries: config/tool-boundaries.yaml#servicenow
+    - name: payment_gateway_api
+      scopes: [read_payment_status, read_refund_eligibility, read_dispute_state]
+      environments: [production, staging, development]
+      boundaries: config/tool-boundaries.yaml#payment_gateway
+    - name: courier_api
+      scopes: [read_shipment_status, read_eta, read_reroute_eligibility]
+      environments: [production, staging, development]
+      boundaries: config/tool-boundaries.yaml#courier_shipping
+    - name: identity_iam_api
+      scopes: [verify_request_context, read_role_metadata]
+      environments: [production, staging, development]
+      boundaries: config/tool-boundaries.yaml#identity_iam_sso
+    - name: synthetic_monitoring
+      scopes: [read_uptime, read_latency, read_availability]
+      environments: [production, staging]
+
+  remediation:
+    - name: webhook_retry
+      runbook: runbooks/webhook-retry-within-policy.md
+      environments: [production, staging]
+      max_attempts: 3
+    - name: cache_refresh
+      runbook: runbooks/cache-refresh-safe-layer.md
+      environments: [production, staging]
+      max_attempts: 2
+    - name: stateless_service_restart
+      runbook: runbooks/stateless-service-restart.md
+      environments: [staging]
+      max_attempts: 2
+    - name: docker_compose_restart
+      runbook: runbooks/shopora-docker-restart.md
+      environments: [development, staging]
+      max_attempts: 2
+      approved_services: [shopora-backend, shopora-frontend]
+
+blocked_actions:
+  - payment_capture
+  - payment_reversal
+  - refund_execution
+  - dns_modification
+  - cdn_modification
+  - ssl_certificate_modification
+  - iam_policy_change
+  - sso_configuration_change
+  - database_schema_change
+  - bulk_content_publish
+
+limits:
+  max_retry_attempts: 3
+  max_records_per_operation: 100
+  telemetry_max_age_minutes: 15
+  circuit_breaker_failures_before_escalate: 3

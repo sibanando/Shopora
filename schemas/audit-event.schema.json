@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shopora.local/schemas/audit-event.schema.json",
+  "title": "Commerce Ops Audit Event",
+  "description": "Required audit fields for enterprise commerce operations agent actions.",
+  "type": "object",
+  "required": [
+    "correlation_id",
+    "timestamp",
+    "request_or_incident_summary",
+    "systems_involved",
+    "environment",
+    "risk_level",
+    "severity",
+    "checks_performed",
+    "data_and_signals_used",
+    "confidence",
+    "decision",
+    "action_taken_or_proposed",
+    "auto_healing_applied",
+    "rollback_available",
+    "approval_required",
+    "customer_impact",
+    "current_status",
+    "escalation_destination"
+  ],
+  "properties": {
+    "correlation_id": {
+      "type": "string",
+      "description": "Unique identifier linking related events, incidents, and tool calls."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of the audit event."
+    },
+    "request_or_incident_summary": {
+      "type": "string",
+      "description": "Brief summary of the request or incident."
+    },
+    "systems_involved": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "environment": {
+      "type": "string",
+      "enum": ["production", "staging", "development", "unknown"]
+    },
+    "tenant_or_scope": {
+      "type": "string",
+      "description": "Tenant, region, or operational scope if applicable."
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["informational", "degraded", "partial_outage", "major_outage", "critical_outage"]
+    },
+    "checks_performed": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "validation_checks": {
+      "type": "object",
+      "properties": {
+        "identity_check": { "type": "string", "enum": ["pass", "fail", "n/a"] },
+        "scope_check": { "type": "string", "enum": ["pass", "fail", "n/a"] },
+        "policy_check": { "type": "string", "enum": ["pass", "fail", "n/a"] },
+        "data_freshness_check": { "type": "string", "enum": ["fresh", "stale", "conflicting", "n/a"] },
+        "fraud_abuse_check": { "type": "string", "enum": ["clear", "flagged", "n/a"] },
+        "tool_permission_check": { "type": "string", "enum": ["on_allowlist", "blocked", "requires_approval"] }
+      }
+    },
+    "data_and_signals_used": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "References to telemetry, logs, or approved data sources (no secrets)."
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["high", "medium", "low", "insufficient"]
+    },
+    "tool_and_runbook_references": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "diagnosis": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string",
+      "description": "Proceed, block, escalate, or propose for approval.",
+      "enum": ["executed", "drafted", "recommended", "escalated", "blocked"]
+    },
+    "action_taken_or_proposed": {
+      "type": "string"
+    },
+    "auto_healing_applied": {
+      "type": "boolean"
+    },
+    "rollback_available": {
+      "type": "boolean"
+    },
+    "approval_required": {
+      "type": "boolean"
+    },
+    "customer_impact": {
+      "type": "string",
+      "enum": ["none", "minimal", "moderate", "significant", "widespread", "unknown"]
+    },
+    "audit_log_note": {
+      "type": "string",
+      "description": "Structured note for audit systems; no sensitive data."
+    },
+    "escalation_destination": {
+      "type": "string"
+    },
+    "current_status": {
+      "type": "string",
+      "enum": [
+        "under_investigation",
+        "mitigation_in_progress",
+        "mitigated",
+        "pending_approval",
+        "escalated",
+        "resolved",
+        "blocked"
+      ]
+    },
+    "next_monitoring_step": {
+      "type": "string"
+    },
+    "post_action_verification": {
+      "type": "object",
+      "properties": {
+        "verified": { "type": "boolean" },
+        "signals_checked": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "verified_at": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "additionalProperties": false
+}

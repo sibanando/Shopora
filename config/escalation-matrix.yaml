@@ -1,0 +1,107 @@
+# Escalation matrix — severity and risk to team routing.
+# Replace stub contacts with real on-call routes when configured.
+
+version: "1.0"
+
+severity_levels:
+  informational:
+    impact: none
+    urgency: low
+    response_sla_minutes: 480
+  degraded:
+    impact: partial
+    urgency: medium
+    response_sla_minutes: 120
+  partial_outage:
+    impact: significant
+    urgency: high
+    response_sla_minutes: 30
+  major_outage:
+    impact: widespread
+    urgency: critical
+    response_sla_minutes: 15
+  critical_outage:
+    impact: customer_facing_critical_flows
+    urgency: critical
+    response_sla_minutes: 5
+
+routes:
+  - id: platform_oncall
+    team: Platform Engineering On-Call
+    contact: "#platform-oncall"
+    handles:
+      - infrastructure
+      - deployment_regression
+      - cdn_dns_ssl
+      - queue_backlog
+      - background_job_failure
+
+  - id: commerce_oncall
+    team: Commerce Engineering On-Call
+    contact: "#commerce-oncall"
+    handles:
+      - checkout_failure
+      - cart_failure
+      - payment_authorization_failure
+      - inventory_sync_failure
+      - webhook_failure
+
+  - id: security_oncall
+    team: Security Operations
+    contact: "#security-incidents"
+    handles:
+      - suspected_compromise
+      - fraud_spike
+      - prompt_injection_attempt
+      - unauthorized_access
+
+  - id: payments_oncall
+    team: Payments Operations
+    contact: "#payments-ops"
+    handles:
+      - settlement_failure
+      - refund_above_threshold
+      - payment_gateway_outage
+
+  - id: logistics_oncall
+    team: Logistics Operations
+    contact: "#logistics-ops"
+    handles:
+      - shipment_delay
+      - courier_api_failure
+      - reshipment_request
+      - delivery_exception
+
+  - id: servicenow_default
+    team: IT Service Management
+    contact: "ServiceNow Incident Queue"
+    handles:
+      - incident_creation
+      - change_request
+      - approval_workflow
+
+escalation_rules:
+  - condition: risk_level == high
+    route: servicenow_default
+    require_human_approval: true
+
+  - condition: severity in [major_outage, critical_outage]
+    route: platform_oncall
+    notify: true
+
+  - condition: category == checkout_failure OR category == payment_failure
+    route: commerce_oncall
+    notify: true
+
+  - condition: category == security OR suspected_compromise == true
+    route: security_oncall
+    notify: true
+    autonomous_remediation: false
+
+  - condition: category == shipping OR category == courier_failure
+    route: logistics_oncall
+    notify: true
+
+  - condition: category == refund_above_threshold
+    route: payments_oncall
+    require_human_approval: true

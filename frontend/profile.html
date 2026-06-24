@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>My account — Shopora.com</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="stylesheet" href="/src/auth.css" />
+  </head>
+  <body class="auth-page profile-page">
+    <div class="profile-layout">
+      <header class="profile-header">
+        <a href="/" class="brand">
+          <span class="brand-mark">S</span>
+          <span class="brand-name">Shopora<span class="brand-tld">.com</span></span>
+        </a>
+        <button type="button" class="btn btn-secondary" id="logout-btn">Sign out</button>
+      </header>
+
+      <div class="profile-grid">
+        <section class="profile-card">
+          <h2>Profile</h2>
+          <form id="profile-form" class="profile-form">
+            <label>
+              <span class="field-label">Name</span>
+              <input type="text" name="name" id="f-name" required />
+            </label>
+            <label>
+              <span class="field-label">Email</span>
+              <input type="email" id="f-email" disabled />
+            </label>
+            <label>
+              <span class="field-label">Phone</span>
+              <input type="tel" name="phone" id="f-phone" placeholder="9123456780" />
+            </label>
+            <label>
+              <span class="field-label">Address</span>
+              <textarea name="address" id="f-address" rows="3" placeholder="Street, area, city"></textarea>
+            </label>
+            <label>
+              <span class="field-label">City</span>
+              <input type="text" name="city" id="f-city" />
+            </label>
+            <p class="form-error hidden" id="form-error"></p>
+            <p class="form-success hidden" id="form-success">Profile updated</p>
+            <button type="submit" class="btn btn-primary">Save changes</button>
+          </form>
+        </section>
+
+        <section class="profile-card">
+          <h2>Orders</h2>
+          <div id="orders-list"><p class="muted">Loading orders…</p></div>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="/src/profile.js"></script>
+  </body>
+</html>
